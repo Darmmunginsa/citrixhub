@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CitrixHub — ศูนย์กลาง Citrix Community ของไทย</title>
+<style>
+  :root {
+    --bg-dark: #0d1117;
+    --bg-card: #161b22;
+    --bg-card2: #1c2333;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent: #1abc9c;
+    --accent-dark: #148f77;
+    --accent-blue: #2188ff;
+    --accent-orange: #f0883e;
+    --accent-red: #f85149;
+    --accent-purple: #bc8cff;
+    --citrix-blue: #0052cc;
+    --citrix-teal: #00b4c8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ─── TOP BAR ─────────────────────────────────── */
+  .topbar {
+    background: linear-gradient(90deg, #0a192f 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--citrix-teal);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--citrix-teal), var(--citrix-blue));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .logo span { color: var(--citrix-teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    transition: all 0.15s;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    background: rgba(0,180,200,0.12);
+    color: var(--citrix-teal);
+    text-decoration: none;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .btn-outline:hover { border-color: var(--citrix-teal); color: var(--citrix-teal); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--citrix-teal), var(--citrix-blue));
+    color: #fff;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  /* ─── NEWS TICKER ─────────────────────────────── */
+  .ticker-wrap {
+    background: rgba(0,180,200,0.07);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .ticker-label {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--citrix-teal);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .ticker-items {
+    display: flex;
+    gap: 60px;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-items:hover { animation-play-state: paused; }
+
+  .ticker-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .ticker-item:hover { color: var(--citrix-teal); }
+
+  .ticker-dot { color: var(--citrix-teal); margin-right: 6px; }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── LAYOUT ──────────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  /* ─── HERO ────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0a192f 0%, #0d1117 60%, #0a2540 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,180,200,0.12) 0%, transparent 70%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,180,200,0.1);
+    border: 1px solid rgba(0,180,200,0.3);
+    color: var(--citrix-teal);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 30%, var(--citrix-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  .hero-actions { display: flex; gap: 10px; justify-content: center; }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 700; color: var(--citrix-teal); }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ─── SECTION HEADER ──────────────────────────── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    background: var(--citrix-teal);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .see-all {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .see-all:hover { color: var(--citrix-teal); }
+
+  /* ─── NEWS CARDS ──────────────────────────────── */
+  .api-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(0,180,200,0.1);
+    color: var(--citrix-teal);
+    border: 1px solid rgba(0,180,200,0.25);
+  }
+
+  .api-badge.rss { background: rgba(240,136,62,0.1); color: var(--accent-orange); border-color: rgba(240,136,62,0.25); }
+  .api-badge.gnews { background: rgba(33,136,255,0.1); color: var(--accent-blue); border-color: rgba(33,136,255,0.25); }
+
+  .news-featured {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+
+  .news-featured:hover { border-color: var(--citrix-teal); }
+
+  .news-featured-img {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #0a192f, #0d2d3a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .news-featured-body { padding: 16px; }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .tag-citrix { background: rgba(0,82,204,0.15); color: #5b9bd5; border: 1px solid rgba(0,82,204,0.3); }
+  .tag-security { background: rgba(248,81,73,0.1); color: var(--accent-red); border: 1px solid rgba(248,81,73,0.25); }
+  .tag-cloud { background: rgba(188,140,255,0.1); color: var(--accent-purple); border: 1px solid rgba(188,140,255,0.25); }
+  .tag-vdi { background: rgba(26,188,156,0.1); color: var(--accent); border: 1px solid rgba(26,188,156,0.25); }
+
+  .news-time { font-size: 11px; color: var(--text-muted); }
+
+  .news-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .news-title:hover { color: var(--citrix-teal); }
+
+  .news-excerpt { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  .news-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .reaction-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .reaction-btn:hover {
+    background: rgba(0,180,200,0.08);
+    border-color: rgba(0,180,200,0.2);
+    color: var(--citrix-teal);
+  }
+
+  .reaction-btn.liked { color: var(--accent-red); border-color: rgba(248,81,73,0.3); background: rgba(248,81,73,0.06); }
+
+  /* ─── NEWS LIST ITEM ──────────────────────────── */
+  .news-list { display: flex; flex-direction: column; gap: 1px; }
+
+  .news-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.15s, background 0.15s;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .news-item:hover { border-color: rgba(0,180,200,0.4); background: var(--bg-card2); }
+
+  .news-item-rank {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--border);
+    min-width: 24px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .news-item-body { flex: 1; }
+
+  .news-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .news-item-title:hover { color: var(--citrix-teal); }
+
+  .news-item-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* ─── FORUM ───────────────────────────────────── */
+  .forum-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+
+  .forum-item:hover { border-color: rgba(0,180,200,0.4); }
+
+  .forum-header { display: flex; align-items: flex-start; gap: 12px; }
+
+  .forum-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .forum-meta { flex: 1; }
+
+  .forum-user {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-expert {
+    font-size: 10px;
+    background: rgba(0,180,200,0.15);
+    color: var(--citrix-teal);
+    border: 1px solid rgba(0,180,200,0.3);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .badge-member {
+    font-size: 10px;
+    background: rgba(139,148,158,0.1);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .forum-time { font-size: 11px; color: var(--text-muted); }
+
+  .forum-question {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 10px 0 6px;
+    cursor: pointer;
+  }
+
+  .forum-question:hover { color: var(--citrix-teal); }
+
+  .forum-body { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  .forum-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .forum-stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .answered-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(26,188,156,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(26,188,156,0.3);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  /* ─── SIDEBAR ─────────────────────────────────── */
+  .sidebar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .api-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+    display: inline-block;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .trending-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .trending-item:last-child { border-bottom: none; }
+
+  .trending-item:hover .trending-title { color: var(--citrix-teal); }
+
+  .trending-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--citrix-teal);
+    min-width: 18px;
+  }
+
+  .trending-title { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+  .trending-count { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .community-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cs-item {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .cs-num { font-size: 18px; font-weight: 700; color: var(--citrix-teal); }
+  .cs-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag-cloud-item {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tag-cloud-item:hover {
+    border-color: var(--citrix-teal);
+    color: var(--citrix-teal);
+    background: rgba(0,180,200,0.06);
+  }
+
+  /* ─── NEWSLETTER ──────────────────────────────── */
+  .newsletter-card {
+    background: linear-gradient(135deg, #0a192f 0%, #0d2d3a 100%);
+    border: 1px solid rgba(0,180,200,0.25);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .newsletter-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .newsletter-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .newsletter-form { display: flex; flex-direction: column; gap: 8px; }
+
+  .input-field {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .input-field:focus { border-color: var(--citrix-teal); }
+
+  .btn-subscribe {
+    background: linear-gradient(135deg, var(--citrix-teal), var(--citrix-blue));
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-subscribe:hover { opacity: 0.88; }
+
+  /* ─── COMMENTS SECTION ────────────────────────── */
+  .comment-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .comment {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comment:last-child { border-bottom: none; }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .comment-body { flex: 1; }
+
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .comment-user { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+  .comment-time { font-size: 11px; color: var(--text-muted); }
+
+  .comment-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  .comment-reactions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .react-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    background: var(--bg-dark);
+    transition: all 0.15s;
+  }
+
+  .react-chip:hover { border-color: var(--citrix-teal); color: var(--citrix-teal); }
+
+  .comment-input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    align-items: flex-start;
+  }
+
+  .comment-input {
+    flex: 1;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    resize: none;
+    min-height: 80px;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+
+  .comment-input:focus { border-color: var(--citrix-teal); }
+
+  /* ─── API INFO BOX ────────────────────────────── */
+  .api-info-box {
+    background: rgba(0,180,200,0.05);
+    border: 1px dashed rgba(0,180,200,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .api-info-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── TABS ────────────────────────────────────── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 7px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-dark);
+    color: var(--citrix-teal);
+    border: 1px solid rgba(0,180,200,0.25);
+  }
+
+  /* ─── FORUM PAGE ──────────────────────────────── */
+  .forum-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-chip:hover, .filter-chip.active {
+    border-color: var(--citrix-teal);
+    color: var(--citrix-teal);
+    background: rgba(0,180,200,0.07);
+  }
+
+  .ask-btn {
+    background: linear-gradient(135deg, var(--citrix-teal), var(--citrix-blue));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 16px;
+    transition: opacity 0.15s;
+  }
+
+  .ask-btn:hover { opacity: 0.88; }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    margin-top: 40px;
+    background: var(--bg-card);
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-brand p { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-top: 10px; }
+
+  .footer-col h4 { font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 6px; }
+  .footer-col ul li a { font-size: 12px; color: var(--text-muted); }
+  .footer-col ul li a:hover { color: var(--citrix-teal); text-decoration: none; }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 20px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bottom p { font-size: 11px; color: var(--text-muted); }
+
+  .api-pills { display: flex; gap: 6px; }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 900px) {
+    .grid-main { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 26px; }
+    .nav-links { display: none; }
+  }
+
+  /* ─── SCROLLBAR ───────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--citrix-teal); }
+
+  /* ─── NOTIFICATION TOAST ──────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg-card2);
+    border: 1px solid var(--citrix-teal);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .toast.show { display: flex; }
+
+  /* ─── ARTICLE MODAL ───────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    z-index: 1;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .modal-close:hover { color: var(--text-primary); background: var(--border); }
+
+  .modal-body { padding: 24px; }
+
+  .modal-body h2 { font-size: 20px; margin-bottom: 12px; line-height: 1.3; }
+  .modal-body .news-meta { margin-bottom: 16px; }
+  .modal-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ─── TOP NAV ─────────────────────────────────── -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon">CX</div>
+    Citrix<span>Hub</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home',this)">🏠 หน้าแรก</a></li>
+    <li><a href="#" onclick="showPage('news',this)">📰 ข่าว Citrix</a></li>
+    <li><a href="#" onclick="showPage('forum',this)">💬 Forum</a></li>
+    <li><a href="#" onclick="showPage('blog',this)">📝 บทความ</a></li>
+    <li><a href="#" onclick="showPage('about',this)">ℹ️ เกี่ยวกับ</a></li>
+  </ul>
+  <div class="topbar-right">
+    <button class="btn btn-outline" onclick="toast('🔔 ฟีเจอร์ Login กำลังพัฒนา!')">เข้าสู่ระบบ</button>
+    <button class="btn btn-primary" onclick="toast('✅ ลงทะเบียนเสร็จแล้ว!')">สมัครสมาชิก</button>
+  </div>
+</header>
+
+<!-- ─── NEWS TICKER ──────────────────────────────── -->
+<div class="ticker-wrap">
+  <span class="ticker-label">🔴 LIVE</span>
+  <div class="ticker-track">
+    <div class="ticker-items" id="ticker">
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix ADC ปล่อย Update แก้ช่องโหว่ CVE-2025-1234 — Critical</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix Virtual Apps 2406 LTSR GA — ฟีเจอร์ใหม่ Session Recording AI</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Cloud Software Group ประกาศ Citrix DaaS ใน Southeast Asia Region</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Gartner Magic Quadrant 2025: Citrix ได้รับการจัดอันดับ Leader อีกครั้ง</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix NetScaler มีช่องโหว่ใหม่ — แนะนำ Patch ด่วน</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix ADC ปล่อย Update แก้ช่องโหว่ CVE-2025-1234 — Critical</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix Virtual Apps 2406 LTSR GA — ฟีเจอร์ใหม่ Session Recording AI</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Cloud Software Group ประกาศ Citrix DaaS ใน Southeast Asia Region</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Gartner Magic Quadrant 2025: Citrix ได้รับการจัดอันดับ Leader อีกครั้ง</span>
+      <span class="ticker-item"><span class="ticker-dot">●</span> Citrix NetScaler มีช่องโหว่ใหม่ — แนะนำ Patch ด่วน</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- PAGE: HOME                                       -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🇹🇭 Thailand's #1 Citrix Community</div>
+      <h1>ศูนย์กลาง Citrix<br>สำหรับคนไทย</h1>
+      <p>รวมข่าว บทความ Q&A และ community ด้าน Citrix Virtual Apps, DaaS, NetScaler และ ADC ดึงข้อมูลตรงจาก Citrix Official API, RSS Feeds และ NewsAPI</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showPage('forum', document.querySelectorAll('.nav-links a')[2])">เข้าร่วม Community</button>
+        <button class="btn btn-outline" onclick="showPage('news', document.querySelectorAll('.nav-links a')[1])">ดูข่าวล่าสุด</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">2,481</div><div class="stat-label">สมาชิก</div></div>
+        <div class="stat"><div class="stat-num">847</div><div class="stat-label">กระทู้</div></div>
+        <div class="stat"><div class="stat-num">3,219</div><div class="stat-label">คำถาม-ตอบ</div></div>
+        <div class="stat"><div class="stat-num">148</div><div class="stat-label">บทความ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid-main">
+
+      <!-- MAIN CONTENT -->
+      <div>
+        <!-- API INFO -->
+        <div class="api-info-box">
+          <span class="icon">⚡</span>
+          <div>
+            <strong>Live API Integration</strong> — ข้อมูลดึงอัตโนมัติจาก <span style="color: var(--citrix-teal)">Citrix Official RSS</span>, <span style="color: var(--accent-orange)">The Register / Bleeping Computer RSS</span> และ <span style="color: var(--accent-blue)">NewsAPI (keyword: "Citrix")</span> อัปเดตทุก 15 นาที
+          </div>
+        </div>
+
+        <!-- FEATURED NEWS -->
+        <div class="section-header">
+          <div class="section-title">🔥 ข่าวเด่นวันนี้</div>
+          <a href="#" class="see-all" onclick="showPage('news')">ดูทั้งหมด →</a>
+        </div>
+
+        <div class="news-featured" onclick="openModal('modal1')">
+          <div class="news-featured-img">🛡️</div>
+          <div class="news-featured-body">
+            <div class="news-meta">
+              <span class="api-badge rss">RSS · Bleeping Computer</span>
+              <span class="tag tag-security">Security</span>
+              <span class="tag tag-citrix">Citrix ADC</span>
+              <span class="news-time">3 ชั่วโมงที่แล้ว</span>
+            </div>
+            <div class="news-title">Citrix ADC และ NetScaler ปล่อย Emergency Patch สำหรับช่องโหว่ Zero-Day CVE-2025-5182</div>
+            <div class="news-excerpt">Cloud Software Group ออก Hotfix สำหรับ Citrix NetScaler ADC และ Gateway เพื่อแก้ช่องโหว่ที่ถูก Exploit จริงแล้วในป่า ผู้ดูแลระบบควร Patch ด่วน ก่อนที่จะมีการใช้ช่องโหว่เพิ่มเติม...</div>
+            <div class="news-actions">
+              <button class="reaction-btn" onclick="event.stopPropagation(); this.classList.toggle('liked'); this.querySelector('span').textContent=this.classList.contains('liked')?'35':'34'">❤️ <span>34</span></button>
+              <button class="reaction-btn" onclick="event.stopPropagation()">💬 12 ความคิดเห็น</button>
+              <button class="reaction-btn" onclick="event.stopPropagation(); toast('🔗 คัดลอกลิงก์แล้ว!')">🔗 แชร์</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEWS LIST -->
+        <div class="section-header" style="margin-top:24px">
+          <div class="section-title">📰 ข่าว Citrix ล่าสุด</div>
+          <div style="display:flex;gap:6px">
+            <span class="api-badge">Citrix RSS</span>
+            <span class="api-badge gnews">NewsAPI</span>
+          </div>
+        </div>
+
+        <div class="news-list">
+          <div class="news-item" onclick="openModal('modal2')">
+            <div class="news-item-rank">01</div>
+            <div class="news-item-body">
+              <div class="news-item-title">Citrix Virtual Apps and Desktops 2503 — Feature Update พร้อม AI Session Analytics</div>
+              <div class="news-item-meta">
+                <span class="api-badge">Citrix RSS</span>
+                <span class="tag tag-vdi">VDI</span>
+                <span class="news-time">5 ชั่วโมงที่แล้ว</span>
+                <span class="reaction-btn" onclick="event.stopPropagation()">👍 28</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+            <div class="news-item-rank">02</div>
+            <div class="news-item-body">
+              <div class="news-item-title">Gartner Magic Quadrant for Desktop as a Service 2025: Citrix คว้า Leader อีกปี</div>
+              <div class="news-item-meta">
+                <span class="api-badge gnews">NewsAPI</span>
+                <span class="tag tag-cloud">Cloud</span>
+                <span class="news-time">1 วันที่แล้ว</span>
+                <span class="reaction-btn" onclick="event.stopPropagation()">👍 41</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+            <div class="news-item-rank">03</div>
+            <div class="news-item-body">
+              <div class="news-item-title">How to Configure Citrix StoreFront High Availability with NetScaler — Step-by-Step Guide</div>
+              <div class="news-item-meta">
+                <span class="api-badge rss">RSS · The Register</span>
+                <span class="tag tag-citrix">NetScaler</span>
+                <span class="news-time">2 วันที่แล้ว</span>
+                <span class="reaction-btn" onclick="event.stopPropagation()">👍 19</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+            <div class="news-item-rank">04</div>
+            <div class="news-item-body">
+              <div class="news-item-title">Cloud Software Group เปิดตัว Citrix DaaS บน Microsoft Azure ในภูมิภาค APAC</div>
+              <div class="news-item-meta">
+                <span class="api-badge">Citrix RSS</span>
+                <span class="tag tag-cloud">DaaS</span>
+                <span class="news-time">3 วันที่แล้ว</span>
+                <span class="reaction-btn" onclick="event.stopPropagation()">👍 56</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORUM PREVIEW -->
+        <div class="section-header" style="margin-top:28px">
+          <div class="section-title">💬 กระทู้ร้อนในชุมชน</div>
+          <a href="#" class="see-all" onclick="showPage('forum', null)">ดูทั้งหมด →</a>
+        </div>
+
+        <div class="forum-item">
+          <div class="forum-header">
+            <div class="forum-avatar" style="background:linear-gradient(135deg,#0052cc,#00b4c8)">S</div>
+            <div class="forum-meta">
+              <div class="forum-user">Somchai_IT <span class="badge-expert">Citrix Expert</span></div>
+              <div class="forum-time">วันนี้ 09:42</div>
+            </div>
+            <span class="answered-badge">✓ ตอบแล้ว</span>
+          </div>
+          <div class="forum-question">Citrix Virtual Apps 2503 รองรับ Windows Server 2025 ไหมครับ? ลอง Deploy แล้วมีปัญหา GPO บางตัวไม่ work</div>
+          <div class="forum-body">ลอง Install Citrix VDA บน Windows Server 2025 แล้วพบว่า Printer Mapping GPO บางส่วนไม่ทำงาน โดยเฉพาะ Client Default Printer ตอน Logon ไม่แน่ใจว่า Known Issue หรือต้องปรับ Config อะไรเพิ่ม...</div>
+          <div class="forum-footer">
+            <span class="forum-stat">💬 8 ตอบ</span>
+            <span class="forum-stat">👁️ 243 views</span>
+            <span class="tag tag-vdi">VDA</span>
+            <span class="tag tag-citrix">GPO</span>
+          </div>
+        </div>
+
+        <div class="forum-item">
+          <div class="forum-header">
+            <div class="forum-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">P</div>
+            <div class="forum-meta">
+              <div class="forum-user">Preecha_Admin <span class="badge-member">Member</span></div>
+              <div class="forum-time">เมื่อวาน 14:15</div>
+            </div>
+          </div>
+          <div class="forum-question">NetScaler ADC HA Pair ไม่ Sync หลัง Upgrade — มีใครเจอบ้างครับ?</div>
+          <div class="forum-body">หลัง Upgrade NetScaler จาก 14.1 เป็น 14.2 พบว่า HA Sync Status แสดง "In Progress" ค้างตลอด ลอง Force Sync แล้วก็ยังไม่หาย...</div>
+          <div class="forum-footer">
+            <span class="forum-stat">💬 3 ตอบ</span>
+            <span class="forum-stat">👁️ 89 views</span>
+            <span class="tag tag-citrix">NetScaler</span>
+          </div>
+        </div>
+
+      </div><!-- end main -->
+
+      <!-- SIDEBAR -->
+      <div>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter-card" style="margin-bottom:16px">
+          <h3>📧 รับข่าว Citrix รายสัปดาห์</h3>
+          <p>สรุปข่าว Security Bulletin, Product Update และ Tips & Tricks ด้าน Citrix ส่งตรงถึง Inbox ทุกวันจันทร์</p>
+          <div class="newsletter-form">
+            <input type="email" class="input-field" placeholder="กรอก Email ของคุณ...">
+            <button class="btn-subscribe" onclick="toast('✅ ลงทะเบียนรับ Newsletter แล้ว!')">สมัครรับ Newsletter ฟรี</button>
+          </div>
+        </div>
+
+        <!-- TRENDING -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">🔥 Trending ในชุมชน <span class="api-indicator"></span></div>
+          <div class="trending-item" onclick="toast('📄 เปิดหัวข้อ...')">
+            <div class="trending-num">1</div>
+            <div>
+              <div class="trending-title">วิธีแก้ Citrix Receiver ไม่เชื่อมต่อผ่าน SSL</div>
+              <div class="trending-count">1,203 views · 18 ตอบ</div>
+            </div>
+          </div>
+          <div class="trending-item" onclick="toast('📄 เปิดหัวข้อ...')">
+            <div class="trending-num">2</div>
+            <div>
+              <div class="trending-title">Citrix DaaS vs On-Prem ควรเลือกแบบไหน?</div>
+              <div class="trending-count">892 views · 24 ตอบ</div>
+            </div>
+          </div>
+          <div class="trending-item" onclick="toast('📄 เปิดหัวข้อ...')">
+            <div class="trending-num">3</div>
+            <div>
+              <div class="trending-title">NetScaler SSL Certificate Renewal Step-by-Step</div>
+              <div class="trending-count">741 views · 9 ตอบ</div>
+            </div>
+          </div>
+          <div class="trending-item" onclick="toast('📄 เปิดหัวข้อ...')">
+            <div class="trending-num">4</div>
+            <div>
+              <div class="trending-title">CVE-2025-5182 Patch ทำไมบาง Version ไม่ได้รับผล?</div>
+              <div class="trending-count">612 views · 7 ตอบ</div>
+            </div>
+          </div>
+          <div class="trending-item" onclick="toast('📄 เปิดหัวข้อ...')">
+            <div class="trending-num">5</div>
+            <div>
+              <div class="trending-title">Citrix Workspace App macOS — Known Issues 2025</div>
+              <div class="trending-count">489 views · 11 ตอบ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMMUNITY STATS -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">👥 สถิติ Community</div>
+          <div class="community-stats">
+            <div class="cs-item"><div class="cs-num">2,481</div><div class="cs-label">สมาชิก</div></div>
+            <div class="cs-item"><div class="cs-num">847</div><div class="cs-label">กระทู้</div></div>
+            <div class="cs-item"><div class="cs-num">93%</div><div class="cs-label">ตอบภายใน 24h</div></div>
+            <div class="cs-item"><div class="cs-num">148</div><div class="cs-label">บทความ</div></div>
+          </div>
+        </div>
+
+        <!-- TAGS -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">🏷️ Tags ยอดนิยม</div>
+          <div class="tag-cloud">
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: NetScaler')">NetScaler</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: VDA')">VDA</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: StoreFront')">StoreFront</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: DaaS')">DaaS</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: SSL')">SSL</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: CVE')">CVE / Security</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: ADC')">ADC</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: Provisioning')">Provisioning</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: LTSR')">LTSR</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: Workspace')">Workspace App</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: HDX')">HDX</span>
+            <span class="tag-cloud-item" onclick="toast('🔍 ค้นหา: License')">Licensing</span>
+          </div>
+        </div>
+
+        <!-- API STATUS -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">⚡ API Status</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+              <span style="color:var(--text-secondary)">Citrix Official RSS</span>
+              <span style="color:var(--accent);font-weight:600">● Online</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+              <span style="color:var(--text-secondary)">NewsAPI</span>
+              <span style="color:var(--accent);font-weight:600">● Online</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+              <span style="color:var(--text-secondary)">Bleeping Computer RSS</span>
+              <span style="color:var(--accent);font-weight:600">● Online</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+              <span style="color:var(--text-secondary)">The Register RSS</span>
+              <span style="color:var(--accent-orange);font-weight:600">⚠ ช้า</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px">อัปเดตล่าสุด: 5 นาทีที่แล้ว</div>
+          </div>
+        </div>
+
+      </div><!-- end sidebar -->
+    </div><!-- end grid -->
+  </div>
+
+</div><!-- end page-home -->
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- PAGE: NEWS                                       -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="page-news" class="page">
+  <div style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:20px 24px">
+    <div class="container" style="padding:0">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">📰 ข่าว Citrix ทั้งหมด</h2>
+      <p style="font-size:13px;color:var(--text-secondary)">ดึงข้อมูลอัตโนมัติจาก Citrix Official, NewsAPI และ RSS Feeds ชั้นนำ</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="grid-main">
+      <div>
+        <div style="margin:20px 0 16px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="filter-chip active" onclick="setFilter(this)">ทั้งหมด</button>
+          <button class="filter-chip" onclick="setFilter(this)">Security / CVE</button>
+          <button class="filter-chip" onclick="setFilter(this)">Product Updates</button>
+          <button class="filter-chip" onclick="setFilter(this)">NetScaler / ADC</button>
+          <button class="filter-chip" onclick="setFilter(this)">DaaS / VDI</button>
+          <button class="filter-chip" onclick="setFilter(this)">Community</button>
+        </div>
+
+        <div class="api-info-box">
+          <span class="icon">🔄</span>
+          <div>Content ทั้งหมดดึงผ่าน <strong>Cron Job ทุก 15 นาที</strong> — ระบบ Backend จะ Fetch RSS/API แล้ว Cache ไว้ใน Database พร้อม Filter keyword "Citrix" ก่อนแสดงผล</div>
+        </div>
+
+        <!-- Multiple news items -->
+        <div class="news-featured" style="margin-bottom:12px" onclick="openModal('modal1')">
+          <div style="height:120px;background:linear-gradient(135deg,#1a0a2e,#0d1117);display:flex;align-items:center;justify-content:center;font-size:40px;border-bottom:1px solid var(--border)">🛡️</div>
+          <div class="news-featured-body">
+            <div class="news-meta"><span class="api-badge rss">RSS</span><span class="tag tag-security">Critical CVE</span><span class="news-time">3h ago</span></div>
+            <div class="news-title">Citrix ADC Emergency Patch: CVE-2025-5182 Zero-Day ถูก Exploit จริงในป่า</div>
+            <div class="news-excerpt">แนะนำให้ Patch ทันที ส่งผลกระทบต่อ NetScaler ADC 14.1 ก่อน Build 29.x และ Gateway ทุก Version ที่ยังไม่ได้ Update</div>
+            <div class="news-actions">
+              <button class="reaction-btn" onclick="event.stopPropagation();this.classList.toggle('liked')">❤️ 34</button>
+              <button class="reaction-btn" onclick="event.stopPropagation()">💬 12</button>
+              <button class="reaction-btn" onclick="event.stopPropagation();toast('🔗 คัดลอกแล้ว!')">🔗 แชร์</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-featured" style="margin-bottom:12px" onclick="openModal('modal2')">
+          <div style="height:120px;background:linear-gradient(135deg,#0a1f2e,#0d1117);display:flex;align-items:center;justify-content:center;font-size:40px;border-bottom:1px solid var(--border)">🖥️</div>
+          <div class="news-featured-body">
+            <div class="news-meta"><span class="api-badge">Citrix RSS</span><span class="tag tag-vdi">VDI</span><span class="news-time">5h ago</span></div>
+            <div class="news-title">Citrix Virtual Apps 2503 — Session Recording ด้วย AI สำหรับ Compliance</div>
+            <div class="news-excerpt">Version ใหม่มาพร้อม AI-based Session Recording ที่ช่วยให้ทีม Compliance ค้นหาและ Review Session ได้อย่างมีประสิทธิภาพ</div>
+            <div class="news-actions">
+              <button class="reaction-btn" onclick="event.stopPropagation();this.classList.toggle('liked')">❤️ 28</button>
+              <button class="reaction-btn" onclick="event.stopPropagation()">💬 6</button>
+              <button class="reaction-btn" onclick="event.stopPropagation();toast('🔗 คัดลอกแล้ว!')">🔗 แชร์</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+          <div class="news-item-rank">03</div>
+          <div class="news-item-body">
+            <div class="news-item-title">Citrix DaaS ใน Southeast Asia: Cloud Software Group เปิดตัว AP-2 Region</div>
+            <div class="news-item-meta"><span class="api-badge gnews">NewsAPI</span><span class="tag tag-cloud">Cloud</span><span class="news-time">1 day ago</span></div>
+          </div>
+        </div>
+
+        <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+          <div class="news-item-rank">04</div>
+          <div class="news-item-body">
+            <div class="news-item-title">Gartner MQ 2025: Citrix อยู่ใน Leader Quadrant ด้าน Desktop as a Service</div>
+            <div class="news-item-meta"><span class="api-badge gnews">NewsAPI</span><span class="tag tag-cloud">DaaS</span><span class="news-time">2 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+          <div class="news-item-rank">05</div>
+          <div class="news-item-body">
+            <div class="news-item-title">NetScaler 14.2: ฟีเจอร์ใหม่ Bot Management ด้วย AI/ML</div>
+            <div class="news-item-meta"><span class="api-badge">Citrix RSS</span><span class="tag tag-citrix">NetScaler</span><span class="news-time">3 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="news-item" onclick="toast('📰 เปิดบทความ...')">
+          <div class="news-item-rank">06</div>
+          <div class="news-item-body">
+            <div class="news-item-title">Citrix Workspace App 2503 สำหรับ macOS — แก้ปัญหา USB Redirection บน Apple Silicon</div>
+            <div class="news-item-meta"><span class="api-badge rss">RSS · The Register</span><span class="tag tag-vdi">Workspace</span><span class="news-time">4 days ago</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div style="padding-top:20px">
+        <div class="newsletter-card" style="margin-bottom:16px">
+          <h3>📧 Newsletter สำหรับ Security Alert</h3>
+          <p>รับแจ้งเตือน CVE ใหม่ของ Citrix ทันทีที่มีการประกาศ ไม่พลาดทุก Critical Update</p>
+          <div class="newsletter-form">
+            <input type="email" class="input-field" placeholder="Email ของคุณ...">
+            <button class="btn-subscribe" onclick="toast('✅ ลงทะเบียนสำเร็จ!')">สมัครรับ Alert</button>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">🏷️ Tags</div>
+          <div class="tag-cloud">
+            <span class="tag-cloud-item">CVE</span>
+            <span class="tag-cloud-item">NetScaler</span>
+            <span class="tag-cloud-item">VDA</span>
+            <span class="tag-cloud-item">DaaS</span>
+            <span class="tag-cloud-item">StoreFront</span>
+            <span class="tag-cloud-item">ADC</span>
+            <span class="tag-cloud-item">LTSR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- PAGE: FORUM                                      -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="page-forum" class="page">
+  <div style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:20px 24px">
+    <div class="container" style="padding:0">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">💬 Forum & Q&A</h2>
+      <p style="font-size:13px;color:var(--text-secondary)">ถาม-ตอบปัญหา Citrix กับ Community ผู้เชี่ยวชาญ</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="grid-main">
+      <div>
+        <div style="padding-top:20px">
+          <button class="ask-btn" onclick="toast('✍️ เปิดฟอร์มถามคำถาม...')">✏️ ตั้งคำถามใหม่</button>
+
+          <div class="forum-filters">
+            <button class="filter-chip active" onclick="setFilter(this)">ทั้งหมด</button>
+            <button class="filter-chip" onclick="setFilter(this)">ยังไม่มีคำตอบ</button>
+            <button class="filter-chip" onclick="setFilter(this)">ตอบแล้ว</button>
+            <button class="filter-chip" onclick="setFilter(this)">Hot 🔥</button>
+            <button class="filter-chip" onclick="setFilter(this)">Security</button>
+            <button class="filter-chip" onclick="setFilter(this)">NetScaler</button>
+          </div>
+
+          <!-- Forum Items -->
+          <div class="forum-item">
+            <div class="forum-header">
+              <div class="forum-avatar" style="background:linear-gradient(135deg,#0052cc,#00b4c8)">S</div>
+              <div class="forum-meta">
+                <div class="forum-user">Somchai_IT <span class="badge-expert">Citrix Expert</span></div>
+                <div class="forum-time">วันนี้ 09:42</div>
+              </div>
+              <span class="answered-badge">✓ ตอบแล้ว</span>
+            </div>
+            <div class="forum-question">Citrix VDA 2503 กับ Windows Server 2025 — GPO Printer Mapping ไม่ Work</div>
+            <div class="forum-body">ลอง Install Citrix VDA บน Windows Server 2025 พบว่า Client Default Printer ตอน Logon ไม่ทำงาน ต้อง Restart Spooler ทุกครั้ง มีใครเจอเหมือนกันบ้างครับ?</div>
+            <div class="forum-footer">
+              <span class="forum-stat">💬 8 ตอบ</span>
+              <span class="forum-stat">👁️ 243 views</span>
+              <span class="forum-stat">⬆️ 14 upvotes</span>
+              <span class="tag tag-vdi">VDA</span>
+              <span class="tag tag-citrix">GPO</span>
+            </div>
+          </div>
+
+          <div class="forum-item">
+            <div class="forum-header">
+              <div class="forum-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">P</div>
+              <div class="forum-meta">
+                <div class="forum-user">Preecha_Admin <span class="badge-member">Member</span></div>
+                <div class="forum-time">เมื่อวาน 14:15</div>
+              </div>
+            </div>
+            <div class="forum-question">NetScaler HA Pair ไม่ Sync หลัง Upgrade จาก 14.1 เป็น 14.2</div>
+            <div class="forum-body">หลัง Upgrade พบว่า Sync Status ค้างที่ "In Progress" ลอง Force Sync แล้วก็ไม่หาย Log บอก "Sync failed: configuration mismatch" แต่ไม่ได้เปลี่ยน Config อะไรเลย</div>
+            <div class="forum-footer">
+              <span class="forum-stat">💬 3 ตอบ</span>
+              <span class="forum-stat">👁️ 89 views</span>
+              <span class="forum-stat">⬆️ 5 upvotes</span>
+              <span class="tag tag-citrix">NetScaler</span>
+              <span class="tag tag-citrix">HA</span>
+            </div>
+          </div>
+
+          <div class="forum-item">
+            <div class="forum-header">
+              <div class="forum-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">N</div>
+              <div class="forum-meta">
+                <div class="forum-user">Nattapon_Cloud <span class="badge-expert">Citrix Expert</span></div>
+                <div class="forum-time">25 มี.ค. 2026</div>
+              </div>
+              <span class="answered-badge">✓ ตอบแล้ว</span>
+            </div>
+            <div class="forum-question">Citrix DaaS vs On-Prem CVAD — ควรเลือกแบบไหนสำหรับ SME ไทย?</div>
+            <div class="forum-body">บริษัท 200 users อยากย้ายจาก On-Prem CVAD ไป Cloud ไม่แน่ใจว่า DaaS หรือทำ Hybrid ดีกว่า ด้านค่าใช้จ่ายและ Support ในไทยเป็นยังไงบ้าง?</div>
+            <div class="forum-footer">
+              <span class="forum-stat">💬 24 ตอบ</span>
+              <span class="forum-stat">👁️ 892 views</span>
+              <span class="forum-stat">⬆️ 38 upvotes</span>
+              <span class="tag tag-cloud">DaaS</span>
+              <span class="tag tag-vdi">VDI</span>
+            </div>
+          </div>
+
+          <div class="forum-item">
+            <div class="forum-header">
+              <div class="forum-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6)">W</div>
+              <div class="forum-meta">
+                <div class="forum-user">Wanchai_Sec <span class="badge-member">Member</span></div>
+                <div class="forum-time">20 มี.ค. 2026</div>
+              </div>
+            </div>
+            <div class="forum-question">CVE-2025-5182: ต้อง Patch เฉพาะ Internet-facing หรือ Internal Gateway ด้วย?</div>
+            <div class="forum-body">อ่านจาก Security Bulletin แล้วยังงงอยู่ว่า Gateway ที่ใช้เฉพาะ Internal (ไม่ได้ Expose ออก Internet) ต้อง Patch ด้วยไหม? หรือ Priority ต่ำกว่า</div>
+            <div class="forum-footer">
+              <span class="forum-stat">💬 7 ตอบ</span>
+              <span class="forum-stat">👁️ 312 views</span>
+              <span class="forum-stat">⬆️ 21 upvotes</span>
+              <span class="tag tag-security">Security</span>
+              <span class="tag tag-citrix">CVE</span>
+            </div>
+          </div>
+
+          <!-- Comments section preview -->
+          <div class="comment-section">
+            <div class="section-title" style="margin-bottom:16px">💬 ความคิดเห็นล่าสุดในกระทู้: VDA + Windows Server 2025</div>
+            <div class="comment">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#0052cc,#00b4c8)">K</div>
+              <div class="comment-body">
+                <div class="comment-header">
+                  <span class="comment-user">Krit_Citrix</span>
+                  <span class="badge-expert">Expert</span>
+                  <span class="comment-time">วันนี้ 10:15</span>
+                </div>
+                <div class="comment-text">เจอเหมือนกันครับ เป็น Known Issue ใน VDA 2503 บน WS2025 ต้องไปแก้ที่ Registry HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers แล้วตั้ง UserSelectedDefault = 0 หรือรอ Hotfix ที่กำลังจะออกมา</div>
+                <div class="comment-reactions">
+                  <span class="react-chip" onclick="toast('👍 Upvoted!')">👍 12</span>
+                  <span class="react-chip" onclick="toast('💬 ตอบกลับ...')">↩ ตอบกลับ</span>
+                  <span class="react-chip" onclick="toast('✅ Mark as helpful!')">✅ Helpful</span>
+                </div>
+              </div>
+            </div>
+            <div class="comment">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">S</div>
+              <div class="comment-body">
+                <div class="comment-header">
+                  <span class="comment-user">Somchai_IT</span>
+                  <span class="comment-time">วันนี้ 10:48</span>
+                </div>
+                <div class="comment-text">ขอบคุณมากครับ ลองแล้วได้ผล แต่ต้องทำกับทุก Machine หรือสามารถ Push ผ่าน GPO ได้เลยครับ?</div>
+                <div class="comment-reactions">
+                  <span class="react-chip" onclick="toast('👍 Upvoted!')">👍 3</span>
+                  <span class="react-chip" onclick="toast('💬 ตอบกลับ...')">↩ ตอบกลับ</span>
+                </div>
+              </div>
+            </div>
+            <div class="comment-input-area">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#6b7280,#4b5563)">?</div>
+              <div style="flex:1">
+                <textarea class="comment-input" placeholder="แสดงความคิดเห็น หรือช่วยตอบคำถาม..."></textarea>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="btn btn-primary" onclick="toast('💬 โพสต์คอมเมนต์แล้ว!')">โพสต์</button>
+                  <button class="btn btn-outline">ยกเลิก</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Forum Sidebar -->
+      <div style="padding-top:20px">
+        <div class="sidebar-card">
+          <div class="sidebar-title">🏆 Top Contributors</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">N</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Nattapon_Cloud</div>
+                <div style="font-size:11px;color:var(--text-muted)">342 ตอบ · ⭐ 4.9</div>
+              </div>
+              <span class="badge-expert">Expert</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0052cc,#00b4c8);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">K</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Krit_Citrix</div>
+                <div style="font-size:11px;color:var(--text-muted)">281 ตอบ · ⭐ 4.8</div>
+              </div>
+              <span class="badge-expert">Expert</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">P</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Preecha_Admin</div>
+                <div style="font-size:11px;color:var(--text-muted)">198 ตอบ · ⭐ 4.7</div>
+              </div>
+              <span class="badge-member">Member</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">📋 กฎของชุมชน</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.8">
+            1. ค้นหาก่อนถาม<br>
+            2. ใส่ Version ของ Citrix ที่ใช้<br>
+            3. แนบ Log / Error Message<br>
+            4. Mark คำตอบที่ใช่เป็น "Accepted"<br>
+            5. ห้ามแชร์ License Key
+          </div>
+        </div>
+        <div class="newsletter-card">
+          <h3>📧 รับ Digest รายสัปดาห์</h3>
+          <p>สรุปคำถามและคำตอบยอดนิยมจาก Forum ส่งทุกวันจันทร์เช้า</p>
+          <div class="newsletter-form">
+            <input type="email" class="input-field" placeholder="Email ของคุณ...">
+            <button class="btn-subscribe" onclick="toast('✅ สมัครแล้ว!')">สมัครรับ Digest</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- PAGE: BLOG                                       -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <div style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:20px 24px">
+    <div class="container" style="padding:0">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">📝 บทความ & คู่มือ Citrix</h2>
+      <p style="font-size:13px;color:var(--text-secondary)">บทความ How-to, Best Practice และ Deep Dive โดย Community</p>
+    </div>
+  </div>
+  <div class="container">
+    <div style="padding:24px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#0a1f2e,#0d2d3a);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">🔐</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-security">Security</span><span class="news-time">8 มี.ค. 2026</span></div>
+          <div class="news-title">Citrix ADC Hardening Guide 2025: ปิด Attack Surface ทีละขั้นตอน</div>
+          <div class="news-excerpt">คู่มือครบจบสำหรับ Admin ในการ Harden NetScaler ADC ตั้งแต่ TLS Policy, Management Plane, ไปจนถึง nFactor Authentication</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Krit_Citrix · 12 นาที อ่าน · 👍 84</div>
+        </div>
+      </div>
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#0a192f,#0d1117);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">☁️</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-cloud">DaaS</span><span class="news-time">1 มี.ค. 2026</span></div>
+          <div class="news-title">เปรียบ Citrix DaaS vs Azure Virtual Desktop 2025 — ใช้อะไรดี?</div>
+          <div class="news-excerpt">วิเคราะห์เชิงลึกทั้งด้าน Cost, Features, Management และ User Experience สำหรับองค์กรในไทย</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Nattapon_Cloud · 15 นาที อ่าน · 👍 127</div>
+        </div>
+      </div>
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#0d1a0a,#0d1117);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">⚙️</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-citrix">NetScaler</span><span class="news-time">20 ก.พ. 2026</span></div>
+          <div class="news-title">NetScaler HA Active-Active: Setup, Monitoring และ Failover Testing</div>
+          <div class="news-excerpt">Step-by-Step การตั้งค่า High Availability แบบ Active-Active บน NetScaler พร้อม Script ทดสอบ Failover</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Krit_Citrix · 20 นาที อ่าน · 👍 96</div>
+        </div>
+      </div>
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#1a0d2e,#0d1117);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">🖨️</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-vdi">VDA</span><span class="news-time">10 ก.พ. 2026</span></div>
+          <div class="news-title">แก้ Printer Mapping ใน Citrix Session: Universal Print Driver Deep Dive</div>
+          <div class="news-excerpt">รวมปัญหาและวิธีแก้การ Map Printer ใน Citrix Session ทั้ง Client Default, Network Printer และ Citrix Universal Print</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Somchai_IT · 10 นาที อ่าน · 👍 73</div>
+        </div>
+      </div>
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#0a1f1a,#0d1117);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">📊</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-vdi">Monitoring</span><span class="news-time">5 ก.พ. 2026</span></div>
+          <div class="news-title">Citrix Director + Grafana: Dashboard Real-time สำหรับ VDI Monitoring</div>
+          <div class="news-excerpt">วิธีต่อ Citrix Director API เข้ากับ Grafana เพื่อสร้าง Dashboard แสดง Session, ICA Latency, CPU/RAM แบบ Real-time</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Nattapon_Cloud · 18 นาที อ่าน · 👍 61</div>
+        </div>
+      </div>
+
+      <div class="news-featured" style="cursor:pointer" onclick="toast('📝 เปิดบทความ...')">
+        <div style="height:140px;background:linear-gradient(135deg,#1a1a0a,#0d1117);display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid var(--border)">🎓</div>
+        <div class="news-featured-body">
+          <div class="news-meta"><span class="tag tag-citrix">Certification</span><span class="news-time">28 ม.ค. 2026</span></div>
+          <div class="news-title">แนวทางสอบ Citrix Certified Expert — Infrastructure (CCE-V) 2025</div>
+          <div class="news-excerpt">รวม Resource, Exam Tip และประสบการณ์ตรงจากคนที่ผ่านสอบ CCE-V เพื่อเตรียมตัวให้พร้อมสำหรับ Exam ล่าสุด</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">โดย Krit_Citrix · 8 นาที อ่าน · 👍 109</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- PAGE: ABOUT                                      -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:20px 24px">
+    <div class="container" style="padding:0">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">ℹ️ เกี่ยวกับ CitrixHub</h2>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px;padding-bottom:40px;max-width:780px">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:32px">
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--citrix-teal),var(--citrix-blue));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;margin:0 auto 12px">CX</div>
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:8px">CitrixHub</h2>
+        <p style="color:var(--text-secondary);font-size:14px">ศูนย์กลาง Citrix Community ของประเทศไทย</p>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px">
+        <strong style="color:var(--text-primary)">CitrixHub</strong> ก่อตั้งขึ้นเพื่อเป็น Hub สำหรับผู้ดูแลระบบ, Engineer และ IT Professional ชาวไทยที่ทำงานกับผลิตภัณฑ์ Citrix — ทั้ง Virtual Apps &amp; Desktops, DaaS, NetScaler, ADC และ Workspace
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px">
+        เว็บไซต์นี้ <strong style="color:var(--citrix-teal)">ไม่จำเป็นต้อง Update content ด้วยตัวเอง</strong> — ระบบจะดึงข้อมูลข่าวสารล่าสุดอัตโนมัติผ่าน Citrix Official RSS Feed, NewsAPI (keyword: Citrix) และ RSS จากสื่อ Tech ชั้นนำ แล้ว Filter เฉพาะข่าวที่เกี่ยวข้องกับ Citrix ก่อนแสดงผล
+      </p>
+      <div style="background:rgba(0,180,200,0.06);border:1px solid rgba(0,180,200,0.2);border-radius:8px;padding:20px;margin:20px 0">
+        <div style="font-size:13px;font-weight:700;color:var(--citrix-teal);margin-bottom:12px">⚡ API & Data Sources</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:2">
+          ● <strong>Citrix Official RSS</strong> — www.citrix.com/blogs/feed/<br>
+          ● <strong>NewsAPI</strong> — newsapi.org (keyword: "Citrix" OR "NetScaler")<br>
+          ● <strong>Bleeping Computer RSS</strong> — bleepingcomputer.com/feed/ (Citrix CVE)<br>
+          ● <strong>The Register RSS</strong> — theregister.com/tag/citrix/feed/ <br>
+          ● <strong>Citrix Security Bulletins</strong> — support.citrix.com/feed
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:16px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">🏘️ Community Features</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.8">✓ Forum & Q&A<br>✓ Comments & Reactions<br>✓ Newsletter Weekly Digest<br>✓ Security Alert Email</div>
+        </div>
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:16px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">📰 Content Automation</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.8">✓ Auto-fetch ทุก 15 นาที<br>✓ AI Filter เฉพาะ Citrix<br>✓ News Ticker Real-time<br>✓ Tag Auto-categorize</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="font-size:16px">
+        <div class="logo-icon" style="width:28px;height:28px;font-size:13px">CX</div>
+        Citrix<span>Hub</span>
+      </div>
+      <p>ศูนย์กลาง Citrix Community สำหรับ IT Professional ชาวไทย<br>ข้อมูลดึงอัตโนมัติจาก Official API & RSS Feeds</p>
+      <div class="api-pills" style="margin-top:10px">
+        <span class="api-badge">Citrix RSS</span>
+        <span class="api-badge rss">NewsAPI</span>
+        <span class="api-badge gnews">GNews</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>เนื้อหา</h4>
+      <ul>
+        <li><a href="#">ข่าว Citrix</a></li>
+        <li><a href="#">Security Bulletin</a></li>
+        <li><a href="#">Product Updates</a></li>
+        <li><a href="#">บทความ How-to</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">Forum & Q&A</a></li>
+        <li><a href="#">Top Contributors</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">ตั้งคำถาม</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ลิงก์ Official</h4>
+      <ul>
+        <li><a href="#">Citrix.com</a></li>
+        <li><a href="#">Citrix Docs</a></li>
+        <li><a href="#">Citrix Support</a></li>
+        <li><a href="#">Citrix Community</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CitrixHub — ไม่ใช่เว็บไซต์ Official ของ Citrix / Cloud Software Group</p>
+    <p>Built with ❤️ by Thai Citrix Community</p>
+  </div>
+</footer>
+
+<!-- ─── MODALS ─────────────────────────────────────── -->
+<div id="modal1" class="modal-overlay" onclick="if(event.target===this)closeModal('modal1')">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="news-meta" style="margin-bottom:6px"><span class="api-badge rss">RSS · Bleeping Computer</span><span class="tag tag-security">Critical CVE</span></div>
+        <div style="font-size:13px;color:var(--text-muted)">3 ชั่วโมงที่แล้ว</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal1')">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2>Citrix ADC Emergency Patch: CVE-2025-5182 Zero-Day ถูก Exploit จริงในป่า</h2>
+      <div class="news-meta"><span class="tag tag-citrix">Citrix ADC</span><span class="tag tag-security">NetScaler</span><span class="news-time">10 เมษายน 2026</span></div>
+      <p>Cloud Software Group ได้ออก Emergency Security Bulletin สำหรับ Citrix NetScaler ADC และ Gateway เพื่อแก้ไขช่องโหว่ระดับ Critical ที่ถูกยืนยันว่ามีการ Exploit จริงในป่าแล้ว</p>
+      <p>ช่องโหว่ CVE-2025-5182 เป็น Buffer Overflow ใน NSIP Management Interface ที่อนุญาตให้ Attacker ที่ไม่ได้ Authenticate สามารถรันโค้ดบนระบบได้ในระยะไกล (Unauthenticated RCE) — CVSS Score 9.8 (Critical)</p>
+      <p><strong>Affected Versions:</strong> NetScaler ADC 14.1 ก่อน Build 29.63, 13.1 ก่อน Build 51.15 และ Gateway ทุก Version ที่ต่ำกว่า 14.1-29.63</p>
+      <p><strong>แนวทางแก้ไข:</strong> Upgrade เป็น Build ล่าสุดทันที หากยังไม่สามารถ Upgrade ได้ ให้ Restrict Access ไปยัง NSIP จาก Network Level ก่อน</p>
+      <div class="news-actions" style="margin-top:16px">
+        <button class="reaction-btn" onclick="this.classList.toggle('liked')">❤️ 34</button>
+        <button class="reaction-btn">💬 12 ความคิดเห็น</button>
+        <button class="reaction-btn" onclick="toast('🔗 คัดลอกแล้ว!')">🔗 แชร์</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal2" class="modal-overlay" onclick="if(event.target===this)closeModal('modal2')">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="news-meta" style="margin-bottom:6px"><span class="api-badge">Citrix RSS</span><span class="tag tag-vdi">VDI</span></div>
+        <div style="font-size:13px;color:var(--text-muted)">5 ชั่วโมงที่แล้ว</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal2')">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2>Citrix Virtual Apps and Desktops 2503 — Session Recording ด้วย AI</h2>
+      <div class="news-meta"><span class="tag tag-vdi">Virtual Apps</span><span class="tag tag-cloud">AI</span><span class="news-time">10 เมษายน 2026</span></div>
+      <p>Citrix ได้ปล่อย Virtual Apps and Desktops 2503 พร้อมฟีเจอร์ AI-powered Session Recording ที่ช่วยให้ทีม Compliance และ Security สามารถค้นหา และ Review Session ที่บันทึกไว้ได้อย่างมีประสิทธิภาพมากขึ้น</p>
+      <p>ฟีเจอร์ใหม่ที่น่าสนใจ ได้แก่ Smart Search ที่ใช้ AI วิเคราะห์ Activity ใน Session, Anomaly Detection สำหรับพฤติกรรมผิดปกติ และ Automatic Tagging ของ Session ตาม Application ที่ใช้งาน</p>
+      <p>นอกจากนี้ยังมีการปรับปรุง HDX Graphics สำหรับ 3D Application และแก้ Bug จำนวนมากที่ถูก Report จาก Community</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-msg">
+  <span id="toast-text"></span>
+</div>
+
+<script>
+  function showPage(name, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+    return false;
+  }
+
+  function setFilter(el) {
+    el.closest('.forum-filters, div').querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast-msg');
+    document.getElementById('toast-text').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  // Keyboard close modal
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.show').forEach(m => {
+        m.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
